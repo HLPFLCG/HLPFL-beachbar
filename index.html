@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pura Vida Beach Bar – Drinks, Food & Good Vibes in Puerto Viejo, Costa Rica</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Pura Vida Beach Bar is Puerto Viejo de Talamanca's premier beachfront bar and restaurant. Craft cocktails, fresh seafood, live reggae music, and the best Caribbean sunset views in town." />
+  <meta name="keywords" content="Pura Vida Beach Bar, Puerto Viejo de Talamanca, Costa Rica beach bar, Caribbean restaurant, reggae bar, craft cocktails, beachfront dining" />
+  <meta name="author" content="Pura Vida Beach Bar" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://puravidabeachbar.com/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://puravidabeachbar.com/" />
+  <meta property="og:title" content="Pura Vida Beach Bar – Puerto Viejo, Costa Rica" />
+  <meta property="og:description" content="Drinks. Food. Good Vibes. Puerto Viejo. Craft cocktails, fresh seafood, and live reggae steps from the Caribbean Sea." />
+  <meta property="og:image" content="https://puravidabeachbar.com/og-image.jpg" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Pura Vida Beach Bar" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pura Vida Beach Bar – Puerto Viejo, Costa Rica" />
+  <meta name="twitter:description" content="Drinks. Food. Good Vibes. Puerto Viejo." />
+  <meta name="twitter:image" content="https://puravidabeachbar.com/og-image.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍹</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:   #0a4a4a;
+      --coral:  #ff6b47;
+      --cream:  #f5f0e8;
+      --dark:   #071f1f;
+      --white:  #ffffff;
+      --nav-h:  70px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-size: 16px;
+      color: var(--white);
+      background: var(--dark);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: 'Bebas Neue', cursive; letter-spacing: 0.04em; }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── NAVIGATION ──────────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    #navbar.scrolled {
+      background: var(--dark);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+    }
+
+    .nav-logo span { color: var(--coral); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--coral); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0; right: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        background: var(--dark);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        padding: 0;
+      }
+
+      .nav-links.open {
+        max-height: 400px;
+        padding: 1rem 0 1.5rem;
+      }
+
+      .nav-links li { width: 100%; text-align: center; }
+
+      .nav-links a {
+        display: block;
+        padding: 0.85rem 1rem;
+        font-size: 1rem;
+      }
+    }
+
+    /* ─── HERO ────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 1.5rem 80px;
+      background: linear-gradient(180deg, var(--teal) 0%, #1a6060 30%, #c45e35 70%, var(--coral) 100%);
+      background-attachment: fixed;
+      overflow: hidden;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0.5rem;
+    }
+
+    #hero h1 {
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      line-height: 1;
+      color: var(--white);
+      text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.9);
+      margin: 1rem 0 2.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+
+    .btn-primary {
+      background: var(--coral);
+      color: var(--white);
+      border: 2px solid var(--coral);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: var(--white);
+      border: 2px solid #25D366;
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      color: var(--white);
+      border: 2px solid var(--coral);
+    }
+
+    /* Wave SVG divider */
+    .wave-divider {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      line-height: 0;
+      z-index: 3;
+    }
+
+    .wave-divider svg { display: block; width: 100%; }
+
+    @keyframes wave-anim {
+      0%   { d: path("M0,40 C200,80 400,0 600,40 C800,80 1000,0 1200,40 C1400,80 1440,60 1440,60 L1440,80 L0,80 Z"); }
+      50%  { d: path("M0,60 C200,20 400,80 600,60 C800,20 1000,80 1200,60 C1400,20 1440,50 1440,50 L1440,80 L0,80 Z"); }
+      100% { d: path("M0,40 C200,80 400,0 600,40 C800,80 1000,0 1200,40 C1400,80 1440,60 1440,60 L1440,80 L0,80 Z"); }
+    }
+
+    .wave-path {
+      animation: wave-anim 6s ease-in-out infinite;
+    }
+
+    /* ─── SECTION SHARED ──────────────────────────────────────── */
+    section { padding: 5rem 1.5rem; }
+
+    .section-title {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      text-align: center;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .section-sub.dark-text { color: rgba(0,0,0,0.55); }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* ─── VIBES ───────────────────────────────────────────────── */
+    #vibes {
+      background: var(--dark);
+      padding-top: 6rem;
+    }
+
+    .vibes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .vibe-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .vibe-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,107,71,0.1);
+      border-color: rgba(255,107,71,0.3);
+    }
+
+    .vibe-emoji { font-size: 3.5rem; margin-bottom: 1rem; }
+
+    .vibe-card h3 {
+      font-size: 1.6rem;
+      color: var(--coral);
+      margin-bottom: 0.75rem;
+    }
+
+    .vibe-card p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+
+    /* ─── MENU ────────────────────────────────────────────────── */
+    #menu { background: var(--cream); color: var(--dark); }
+
+    #menu .section-title { color: var(--teal); }
+
+    .tab-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .tab-btn {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      padding: 0.6rem 1.6rem;
+      border: 2px solid var(--teal);
+      border-radius: 50px;
+      background: transparent;
+      color: var(--teal);
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--coral);
+      color: var(--white);
+      border-color: var(--coral);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border-radius: 12px;
+      border-left: 5px solid var(--coral);
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .menu-card:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      transform: translateY(-2px);
+    }
+
+    .menu-card-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+
+    .menu-card-price {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.3rem;
+      color: var(--coral);
+      white-space: nowrap;
+    }
+
+    /* ─── EVENTS ──────────────────────────────────────────────── */
+    #events { background: var(--teal); }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .event-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .event-card:hover {
+      background: rgba(255,107,71,0.15);
+      transform: translateY(-4px);
+    }
+
+    .event-badge {
+      background: var(--coral);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 0.6rem 0.9rem;
+      text-align: center;
+      min-width: 70px;
+      flex-shrink: 0;
+    }
+
+    .event-badge-day {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .event-badge-time {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+
+    .event-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .event-info p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4cff91;
+      margin-right: 6px;
+      vertical-align: middle;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(76,255,145,0.7); }
+      70%  { box-shadow: 0 0 0 8px rgba(76,255,145,0); }
+      100% { box-shadow: 0 0 0 0 rgba(76,255,145,0); }
+    }
+
+    /* ─── GALLERY ─────────────────────────────────────────────── */
+    #gallery { background: var(--dark); }
+
+    .gallery-mosaic {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 12px;
+      margin: 3rem auto 2rem;
+    }
+
+    .gallery-tile {
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 200px;
+      transition: transform 0.3s, filter 0.3s;
+    }
+
+    .gallery-tile:hover { transform: scale(1.03); filter: brightness(1.1); }
+
+    .gallery-tile:nth-child(1) {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #0a4a4a 0%, #1a8080 100%);
+      min-height: 260px;
+    }
+
+    .gallery-tile:nth-child(2) {
+      background: linear-gradient(135deg, #ff6b47 0%, #ff9f43 100%);
+    }
+
+    .gallery-tile:nth-child(3) {
+      background: linear-gradient(135deg, #1a6060 0%, #0d8080 60%, #22d3d3 100%);
+    }
+
+    .gallery-tile:nth-child(4) {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #c45e35 0%, #ff6b47 100%);
+      min-height: 200px;
+    }
+
+    .gallery-tile:nth-child(5) {
+      background: linear-gradient(135deg, #0a4a4a 0%, #145e5e 60%, #1a8080 100%);
+    }
+
+    .gallery-tile:nth-child(6) {
+      background: linear-gradient(135deg, #ff9f43 0%, #ff6b47 50%, #c45e35 100%);
+    }
+
+    @media (max-width: 600px) {
+      .gallery-mosaic { grid-template-columns: repeat(2, 1fr); }
+      .gallery-tile:nth-child(1),
+      .gallery-tile:nth-child(4) { grid-column: span 2; }
+    }
+
+    .gallery-caption {
+      text-align: center;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery-cta { text-align: center; }
+
+    /* ─── HOURS & LOCATION ────────────────────────────────────── */
+    #location { background: var(--cream); color: var(--dark); }
+
+    #location .section-title { color: var(--teal); }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .location-grid { grid-template-columns: 1fr; }
+    }
+
+    .hours-block h3 {
+      font-size: 1.6rem;
+      color: var(--coral);
+      margin-bottom: 1.25rem;
+    }
+
+    .hours-table { width: 100%; border-collapse: collapse; }
+
+    .hours-table tr { border-bottom: 1px solid rgba(0,0,0,0.08); }
+
+    .hours-table td {
+      padding: 0.65rem 0;
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+
+    .hours-table td:last-child { text-align: right; font-weight: 700; color: var(--teal); }
+
+    .reserve-block { margin-top: 2rem; }
+
+    .reserve-block p {
+      font-size: 0.9rem;
+      color: rgba(0,0,0,0.55);
+      margin-bottom: 1rem;
+    }
+
+    .map-wrapper {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 380px;
+      border: 0;
+      display: block;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────────── */
+    #footer {
+      background: var(--dark);
+      padding: 3.5rem 1.5rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo span { color: var(--coral); }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.75rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .social-link:hover { border-color: var(--coral); background: rgba(255,107,71,0.1); }
+
+    .footer-wa {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 2rem;
+    }
+
+    .footer-wa a { color: #25D366; font-weight: 700; }
+
+    .footer-note {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ─────────────────────────────────────── -->
+  <nav id="navbar" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo">PURA VIDA <span>BEACH BAR</span></a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#vibes">Vibes</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#location">Find Us</a></li>
+      <li><a href="https://wa.me/50688880001" target="_blank" rel="noopener" style="color:var(--coral);">Reserve</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── HERO ───────────────────────────────────────────── -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Puerto Viejo de Talamanca · Costa Rica</p>
+      <h1>Pura Vida<br>Beach Bar</h1>
+      <p class="hero-tagline">Drinks. Food. Good Vibes. Puerto Viejo.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary">See Our Menu</a>
+        <a href="https://wa.me/50688880001" target="_blank" rel="noopener" class="btn btn-whatsapp">🍃 Reserve a Table</a>
+      </div>
+    </div>
+
+    <!-- Animated Wave SVG Divider -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="wave-path" fill="#071f1f"
+          d="M0,40 C200,80 400,0 600,40 C800,80 1000,0 1200,40 C1400,80 1440,60 1440,60 L1440,80 L0,80 Z" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ─── VIBES ──────────────────────────────────────────── -->
+  <section id="vibes" aria-labelledby="vibes-title">
+    <div class="container">
+      <h2 class="section-title" id="vibes-title">Why Pura Vida?</h2>
+      <p class="section-sub">Everything you need for the perfect Caribbean evening</p>
+
+      <div class="vibes-grid">
+        <div class="vibe-card">
+          <div class="vibe-emoji">🍹</div>
+          <h3>Craft Cocktails</h3>
+          <p>Tropical drinks made with fresh fruit and local spirits</p>
+        </div>
+        <div class="vibe-card">
+          <div class="vibe-emoji">🎵</div>
+          <h3>Live Music</h3>
+          <p>Reggae and Latin beats every Friday and Saturday night</p>
+        </div>
+        <div class="vibe-card">
+          <div class="vibe-emoji">🌊</div>
+          <h3>Beachfront</h3>
+          <p>Steps from the Caribbean, best sunset view in town</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MENU ───────────────────────────────────────────── -->
+  <section id="menu" aria-labelledby="menu-title">
+    <div class="container">
+      <h2 class="section-title" id="menu-title">Our Menu</h2>
+      <p class="section-sub dark-text">Fresh ingredients, Caribbean flavors</p>
+
+      <nav class="tab-nav" aria-label="Menu categories">
+        <button class="tab-btn active" data-tab="bites">Bites</button>
+        <button class="tab-btn" data-tab="mains">Mains</button>
+        <button class="tab-btn" data-tab="cocktails">Cocktails</button>
+        <button class="tab-btn" data-tab="non-alcoholic">Non‑Alcoholic</button>
+      </nav>
+
+      <!-- BITES -->
+      <div class="tab-panel active" id="tab-bites" role="tabpanel" aria-label="Bites">
+        <div class="menu-grid">
+          <div class="menu-card"><span class="menu-card-name">Patacones con guac</span><span class="menu-card-price">$6</span></div>
+          <div class="menu-card"><span class="menu-card-name">Ceviche caribeño</span><span class="menu-card-price">$9</span></div>
+          <div class="menu-card"><span class="menu-card-name">Coconut shrimp</span><span class="menu-card-price">$10</span></div>
+          <div class="menu-card"><span class="menu-card-name">Yuca fries</span><span class="menu-card-price">$5</span></div>
+        </div>
+      </div>
+
+      <!-- MAINS -->
+      <div class="tab-panel" id="tab-mains" role="tabpanel" aria-label="Mains">
+        <div class="menu-grid">
+          <div class="menu-card"><span class="menu-card-name">Grilled mahi-mahi</span><span class="menu-card-price">$16</span></div>
+          <div class="menu-card"><span class="menu-card-name">Jerk chicken with rice &amp; beans</span><span class="menu-card-price">$14</span></div>
+          <div class="menu-card"><span class="menu-card-name">Veggie curry bowl</span><span class="menu-card-price">$12</span></div>
+          <div class="menu-card"><span class="menu-card-name">Lobster in garlic butter</span><span class="menu-card-price">MP</span></div>
+        </div>
+      </div>
+
+      <!-- COCKTAILS -->
+      <div class="tab-panel" id="tab-cocktails" role="tabpanel" aria-label="Cocktails">
+        <div class="menu-grid">
+          <div class="menu-card"><span class="menu-card-name">Pura Vida Punch</span><span class="menu-card-price">$8</span></div>
+          <div class="menu-card"><span class="menu-card-name">Caribbean Mojito</span><span class="menu-card-price">$9</span></div>
+          <div class="menu-card"><span class="menu-card-name">Coco Loco</span><span class="menu-card-price">$10</span></div>
+          <div class="menu-card"><span class="menu-card-name">Guaro Sour</span><span class="menu-card-price">$7</span></div>
+          <div class="menu-card"><span class="menu-card-name">Local Imperial beer</span><span class="menu-card-price">$3</span></div>
+        </div>
+      </div>
+
+      <!-- NON-ALCOHOLIC -->
+      <div class="tab-panel" id="tab-non-alcoholic" role="tabpanel" aria-label="Non-Alcoholic">
+        <div class="menu-grid">
+          <div class="menu-card"><span class="menu-card-name">Fresh coconut water</span><span class="menu-card-price">$3</span></div>
+          <div class="menu-card"><span class="menu-card-name">Mango smoothie</span><span class="menu-card-price">$5</span></div>
+          <div class="menu-card"><span class="menu-card-name">Hibiscus agua fresca</span><span class="menu-card-price">$4</span></div>
+          <div class="menu-card"><span class="menu-card-name">Fresh lime soda</span><span class="menu-card-price">$3</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EVENTS ─────────────────────────────────────────── -->
+  <section id="events" aria-labelledby="events-title">
+    <div class="container">
+      <h2 class="section-title" id="events-title">This Week at Pura Vida</h2>
+      <p class="section-sub">Don't miss the vibe — come early, stay late</p>
+
+      <div class="events-grid">
+        <div class="event-card">
+          <div class="event-badge">
+            <div class="event-badge-day">FRI</div>
+            <div class="event-badge-time">8:00 PM</div>
+          </div>
+          <div class="event-info">
+            <h3><span class="pulse-dot" aria-hidden="true"></span>Live Reggae with Banda Caribe</h3>
+            <p>The best reggae band in Puerto Viejo brings the heat every Friday night.</p>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-badge">
+            <div class="event-badge-day">SAT</div>
+            <div class="event-badge-time">7:00 PM</div>
+          </div>
+          <div class="event-info">
+            <h3><span class="pulse-dot" aria-hidden="true"></span>Open Mic Night</h3>
+            <p>Local talent, surprise guests, and good vibes all night long.</p>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-badge">
+            <div class="event-badge-day">SUN</div>
+            <div class="event-badge-time">12:00 PM</div>
+          </div>
+          <div class="event-info">
+            <h3><span class="pulse-dot" aria-hidden="true"></span>Sunday Brunch &amp; Beats</h3>
+            <p>Start your Sunday right with brunch, fresh cocktails, and chill music.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ────────────────────────────────────────── -->
+  <section id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <h2 class="section-title" id="gallery-title">Gallery</h2>
+      <p class="section-sub">Moments from the bar, straight to your feed</p>
+
+      <div class="gallery-mosaic" role="img" aria-label="Photo gallery placeholder">
+        <div class="gallery-tile"></div>
+        <div class="gallery-tile"></div>
+        <div class="gallery-tile"></div>
+        <div class="gallery-tile"></div>
+        <div class="gallery-tile"></div>
+        <div class="gallery-tile"></div>
+      </div>
+
+      <p class="gallery-caption">Follow us <strong>@puravidabeachbar</strong> for daily vibes</p>
+      <div class="gallery-cta">
+        <a href="https://instagram.com/puravidabeachbar" target="_blank" rel="noopener" class="btn btn-coral">
+          📸 Follow on Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOURS & LOCATION ───────────────────────────────── -->
+  <section id="location" aria-labelledby="location-title">
+    <div class="container">
+      <h2 class="section-title" id="location-title">Hours &amp; Location</h2>
+      <p class="section-sub dark-text">Find us steps from the Caribbean in Puerto Viejo</p>
+
+      <div class="location-grid">
+        <div>
+          <div class="hours-block">
+            <h3>Opening Hours</h3>
+            <table class="hours-table" aria-label="Opening hours">
+              <tbody>
+                <tr><td>Mon – Thu</td><td>12 pm – 12 am</td></tr>
+                <tr><td>Fri – Sat</td><td>12 pm – 2 am</td></tr>
+                <tr><td>Sunday</td><td>12 pm – 10 pm</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="reserve-block">
+            <p>Walk-ins welcome · Reservations preferred on weekends</p>
+            <a href="https://wa.me/50688880001" target="_blank" rel="noopener" class="btn btn-whatsapp">
+              💬 Reserve via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="map-wrapper">
+            <iframe
+              title="Pura Vida Beach Bar location in Puerto Viejo de Talamanca"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7850.558!2d-82.7543!3d9.6553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa6c0f8c1234567%3A0xabcdef1234567890!2sPuerto%20Viejo%20de%20Talamanca%2C%20Costa%20Rica!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────── -->
+  <footer id="footer" aria-label="Footer">
+    <div class="footer-logo">PURA VIDA <span>BEACH BAR</span></div>
+    <p class="footer-tagline">Drinks. Food. Good Vibes. Puerto Viejo, Costa Rica.</p>
+
+    <div class="footer-socials">
+      <a href="#" class="social-link" aria-label="Instagram">📸 Instagram</a>
+      <a href="#" class="social-link" aria-label="Facebook">👍 Facebook</a>
+      <a href="https://wa.me/50688880001" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp">💬 WhatsApp</a>
+    </div>
+
+    <p class="footer-wa">
+      Call / WhatsApp: <a href="https://wa.me/50688880001">+506 8888-0001</a>
+    </p>
+
+    <p class="footer-note">
+      Walk-ins welcome · Reservations preferred on weekends<br>
+      &copy; <span id="year"></span> Pura Vida Beach Bar. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- ─── JAVASCRIPT ─────────────────────────────────────── -->
+  <script>
+    /* Sticky nav */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* Hamburger menu */
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    /* Close mobile nav when a link is clicked */
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* Tab menu */
+    const tabBtns   = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        document.getElementById('tab-' + target).classList.add('active');
+      });
+    });
+
+    /* Footer year */
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
