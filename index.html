@@ -264,15 +264,18 @@
 
     .wave-divider svg { display: block; width: 100%; }
 
-    @keyframes wave-anim {
-      0%   { d: path("M0,40 C200,80 400,0 600,40 C800,80 1000,0 1200,40 C1400,80 1440,60 1440,60 L1440,80 L0,80 Z"); }
-      50%  { d: path("M0,60 C200,20 400,80 600,60 C800,20 1000,80 1200,60 C1400,20 1440,50 1440,50 L1440,80 L0,80 Z"); }
-      100% { d: path("M0,40 C200,80 400,0 600,40 C800,80 1000,0 1200,40 C1400,80 1440,60 1440,60 L1440,80 L0,80 Z"); }
+    /* Wave layers slide horizontally for wide cross-browser support */
+    @keyframes wave-slide-1 {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes wave-slide-2 {
+      from { transform: translateX(-50%); }
+      to   { transform: translateX(0); }
     }
 
-    .wave-path {
-      animation: wave-anim 6s ease-in-out infinite;
-    }
+    .wave-layer-1 { animation: wave-slide-1 8s linear infinite; }
+    .wave-layer-2 { animation: wave-slide-2 12s linear infinite; opacity: 0.5; }
 
     /* ─── SECTION SHARED ──────────────────────────────────────── */
     section { padding: 5rem 1.5rem; }
@@ -701,9 +704,20 @@
 
     <!-- Animated Wave SVG Divider -->
     <div class="wave-divider" aria-hidden="true">
-      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="wave-path" fill="#071f1f"
-          d="M0,40 C200,80 400,0 600,40 C800,80 1000,0 1200,40 C1400,80 1440,60 1440,60 L1440,80 L0,80 Z" />
+      <!--
+        Two tiled-path layers that translateX to create a continuous
+        flowing wave effect (CSS transform, supported in all modern browsers).
+        Each path is doubled (0→2880) so the loop is seamless.
+      -->
+      <svg viewBox="0 0 2880 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+        <path class="wave-layer-1" fill="#071f1f"
+          d="M0,40 C180,80 360,0 540,40 C720,80 900,0 1080,40 C1260,80 1440,0 1440,40
+             C1440,40 1620,80 1800,40 C1980,0 2160,80 2340,40 C2520,0 2700,80 2880,40
+             L2880,80 L0,80 Z" />
+        <path class="wave-layer-2" fill="#071f1f"
+          d="M0,50 C240,10 480,70 720,50 C960,30 1200,70 1440,50
+             C1440,50 1680,30 1920,50 C2160,70 2400,10 2640,50 C2760,60 2820,55 2880,50
+             L2880,80 L0,80 Z" />
       </svg>
     </div>
   </section>
@@ -887,7 +901,7 @@
           <div class="map-wrapper">
             <iframe
               title="Pura Vida Beach Bar location in Puerto Viejo de Talamanca"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7850.558!2d-82.7543!3d9.6553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa6c0f8c1234567%3A0xabcdef1234567890!2sPuerto%20Viejo%20de%20Talamanca%2C%20Costa%20Rica!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15701.116!2d-82.76!3d9.655!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa05b5aba4fe5c5%3A0xf7e4ef4dae3f5e12!2sPuerto%20Viejo%20de%20Talamanca%2C%20Lim%C3%B3n%2C%20Costa%20Rica!5e0!3m2!1sen!2sus!4v1700000000001!5m2!1sen!2sus"
               allowfullscreen
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade">
@@ -904,6 +918,7 @@
     <p class="footer-tagline">Drinks. Food. Good Vibes. Puerto Viejo, Costa Rica.</p>
 
     <div class="footer-socials">
+      <!-- Update hrefs with actual social media profile URLs before deployment -->
       <a href="#" class="social-link" aria-label="Instagram">📸 Instagram</a>
       <a href="#" class="social-link" aria-label="Facebook">👍 Facebook</a>
       <a href="https://wa.me/50688880001" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp">💬 WhatsApp</a>
